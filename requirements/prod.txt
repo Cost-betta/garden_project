@@ -1,0 +1,17 @@
+asgiref==3.11.1
+
+# Django and django batteries
+Django==4.2.30
+django-enumchoicefield==3.0.1
+django-filter==25.1
+
+# DRF and its batteries
+djangorestframework==3.16.1
+djangorestframework-yaml==2.0.0
+drf-flex-fields==1.0.2
+
+psycopg2==2.9.12
+Pygments==2.21.0
+PyYAML==6.0.3
+sqlparse==0.5.5
+typing_extensions==4.16.0

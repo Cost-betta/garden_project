@@ -93,7 +93,7 @@ class CultivarTestCase(APITestCase):
                 "nut": 304
             }
         }
-        with self.assertNumQueries(306):
+        with self.assertNumQueries(4):
             response = self.client.get(
                 url,
                 data={
@@ -128,7 +128,7 @@ class CultivarTestCase(APITestCase):
             "leaf": 240,
             "nut": 240
         }
-        with self.assertNumQueries(5):
+        with self.assertNumQueries(4):
             response = self.client.get(
                 url,
                 data={
@@ -212,7 +212,7 @@ class CultivarTestCase(APITestCase):
 
     def test_cultivar_filter_alleles_(self):
         url = reverse('identikit_hazelnut:cultivars-list')
-        with self.assertNumQueries(16):
+        with self.assertNumQueries(6):
             response = self.client.get(
                 url,
                 data={

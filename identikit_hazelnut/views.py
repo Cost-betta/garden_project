@@ -5,7 +5,7 @@ from . import models, filters, serializers as srlz
 class CultivarViewSet(viewsets.ModelViewSet):
     """Вьюсет сортов с операциями CRUD."""
 
-    queryset = models.Cultivar.objects.all()
+    queryset = models.Cultivar.objects.select_related('allele', 'leaf', 'nut').all()
     serializer_class = srlz.CultivarSerializer
     filterset_class = filters.CultivarFilter
 
