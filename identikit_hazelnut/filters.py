@@ -1,8 +1,12 @@
+import logging
+
 from django.db.models import Q
 from django.utils.translation import gettext_lazy as _
 from django_filters import rest_framework as filters
 from rest_framework.exceptions import ValidationError
 from . import models
+
+logger = logging.getLogger(__name__)
 
 
 class CultivarFilter(filters.FilterSet):
@@ -29,11 +33,11 @@ class CultivarFilter(filters.FilterSet):
         if '_' in value:
             alleles = value.split('_')
             if len(alleles) != 2:
-                raise ValidationError(
-                    _(
+                exception_message = _(
                         f'The number of alleles has been exceeded. Expected: 2_15/ or 10/_24/, actual: {value}.'
                     )
-                )
+                logging.exception(exception_message)
+                raise ValidationError(exception_message)
             return queryset.filter(
                 (Q(allele__allele_1=alleles[0]) & Q(allele__allele_2=alleles[1])) |
                 (Q(allele__allele_2=alleles[0]) & Q(allele__allele_1=alleles[1]))
@@ -50,11 +54,11 @@ class CultivarFilter(filters.FilterSet):
 
     def get_pollinators(self, queryset, name, value):
         if ',' in value:
-            raise ValidationError(
-                _(
+            exception_message = _(
                     f'Рollinators are calculated only for one сultivar, Value received: {value}.'
                 )
-            )
+            logging.exception(exception_message)
+            raise ValidationError(exception_message)
         instances = list(models.Cultivar.objects.filter(name__icontains=value))
         alleles = []
         if instances:
@@ -65,7 +69,9 @@ class CultivarFilter(filters.FilterSet):
                 else:
                     alleles.append(allele + '/')
         else:
-            raise ValidationError(_(f'Cultivar {value} not found.'))
+            exception_message = _(f'Cultivar {value} not found.')
+            logging.exception(exception_message)
+            raise ValidationError(exception_message)
         return queryset.exclude(allele__allele_1__in=alleles).exclude(allele__allele_2__in=alleles)
 
     class Meta:

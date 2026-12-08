@@ -15,6 +15,7 @@
 - `<hostname>/api/v1/identikit_hazelnut/cultivars/?country=RUS` - all cultivars from `RUSSIA`. May be - `ru` or `RU` or `RUSS` or `RUSSI` or `RUSSIA`.
 - `<hostname>/api/v1/identikit_hazelnut/cultivars/?region=sea` - all cultivars from region `BLACK_SEA`. May be - `bl` or `bla` or `BLA` or `BLAC` or `BLACK` or ... 
 - `<hostname>/api/v1/identikit_hazelnut/cultivars/?expand=allele&alleles=3,3/` - all cultivars with alleles which contain `3` or `3/`.
+- `<hostname>/api/v1/identikit_hazelnut/cultivars/?pollinators=cosford` - all cultivars are pollinators for the `Cosford` cultivar.
 
 
 ## II. Installing
